@@ -19,16 +19,21 @@ const INVENTORY = [
   { id: 47, name: "carrots", price: 2.25, category: "vegetable", quantity: 94 },
   { id: 82, name: "milk", price: 5.75, category: "dairy", quantity: 90 },
   { id: 6, name: "cheddar", price: 4.0, category: "dairy", quantity: 63 },
-  { id: 101, name: "sourdough", price: 5.5, category: "grains", quantity: 81 },
+  { id: 101, name: "sourdough", price: 5.5, category: "grains", quantity: 81 }
 ];
 
 /**
- * @param {Item[]} items
+ * @param {Item[]} input
  * @returns {number[]} ids of given items
  */
-function getIds(items) {
+function getIds(input) {
   // TODO
+  return input.map((currentArrayElement) => currentArrayElement.id);
 }
+
+// const output = getIds(INVENTORY);
+
+// console.log(output);
 
 /**
  * @param {Item[]} items
@@ -36,7 +41,12 @@ function getIds(items) {
  */
 function getCategories(items) {
   // TODO
+  return items.map((item) => item.category);
 }
+
+// const output = getCategories(INVENTORY);
+
+// console.log(output);
 
 /**
  * Vendors often use SKUs (Stock Keeping Units) to manage their inventory.
@@ -49,7 +59,12 @@ function getCategories(items) {
  */
 function getSkus(items) {
   // TODO
+  return items.map((item) => `${item.id}#${item.name}#${item.name.length}`);
 }
+
+// const output = getSkus(INVENTORY);
+
+// console.log(output);
 
 /**
  * @param {Item[]} items
@@ -57,7 +72,12 @@ function getSkus(items) {
  */
 function getFruits(items) {
   // TODO
+  return items.filter((item) => item.category === "fruit");
 }
+
+// const output = getFruits(INVENTORY);
+
+// console.log(output);
 
 /**
  * @param {Item[]} items
@@ -66,7 +86,12 @@ function getFruits(items) {
  */
 function getItemsByCategory(items, category) {
   // TODO
+  return items.filter((item) => item.category === category);
 }
+
+// const output = getItemsByCategory(INVENTORY, "dairy");
+
+// console.log(output);
 
 /**
  * An item is considered "cheap" if its price is $2.50 or less.
@@ -75,7 +100,13 @@ function getItemsByCategory(items, category) {
  */
 function getCheapItems(items) {
   // TODO
+
+  return items.filter((item) => item.price <= 2.5);
 }
+
+// const output = getCheapItems(INVENTORY);
+
+// console.log(output);
 
 /**
  * @param {Item[]} items
@@ -83,7 +114,13 @@ function getCheapItems(items) {
  */
 function countItems(items) {
   // TODO
+
+  return items.reduce((acc, item) => acc + item.quantity, 0);
 }
+
+// const output = countItems(INVENTORY);
+
+// console.log(output);
 
 /**
  * @param {Item[]} items
@@ -91,7 +128,13 @@ function countItems(items) {
  */
 function getTotalCost(items) {
   // TODO
+
+  return items.reduce((acc, item) => acc + item.quantity * item.price, 0);
 }
+
+// const output = getTotalCost(INVENTORY);
+
+// console.log(output);
 
 /**
  * @param {Item[]} items
@@ -99,4 +142,10 @@ function getTotalCost(items) {
  */
 function getMostExpensiveItem(items) {
   // TODO
+
+  return items.reduce((acc, item) => (item.price > acc.price ? item : acc));
 }
+
+const output = getMostExpensiveItem(INVENTORY);
+
+console.log(output);
